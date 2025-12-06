@@ -1,0 +1,174 @@
+/* --- Updated Color Palette Variables --- */
+:root {
+    /* New Vibrant Colors */
+    --color-navy: #151B54;         /* Deep Navy Blue */
+    --color-hot-pink: #FF69B4;     /* Vibrant Hot Pink */
+    --color-purple-accent: #8A2BE2; /* Blue-Violet Accent */
+    --color-text-dark: #FFFFFF;    /* White text for contrast on dark glass */
+    
+    /* Glass Specific Variables */
+    --color-glass-light: rgba(255, 255, 255, 0.45); /* White with 45% opacity */
+    --color-glass-dark: rgba(255, 255, 255, 0.3);  /* White with 30% opacity for borders */
+    --shadow-depth-glass: 0 10px 40px 0 rgba(0, 0, 0, 0.2); 
+    --border-radius-lg: 25px; 
+    --border-radius-sm: 15px;
+}
+
+/* --- Keyframe Animation for Background --- */
+@keyframes color-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- General & Typography --- */
+body {
+    color: var(--color-text-dark); /* White text is critical for dark background */
+    font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    
+    /* ANIMATED GRADIENT BACKGROUND (Matching the image style) */
+    background: linear-gradient(-45deg, var(--color-navy), var(--color-purple-accent), var(--color-hot-pink));
+    background-size: 400% 400%; /* Allows the gradient to shift over a large area */
+    animation: color-shift 15s ease infinite; /* Apply the slow, shifting animation */
+    background-attachment: fixed;
+}
+
+
+/* --- Container and Layout: THE MAIN GLASS EFFECT --- */
+#container {
+    width: 100%;
+    max-width: 500px; 
+    padding: 30px;
+    
+    /* Glass Effect */
+    background-color: var(--color-glass-light);
+    backdrop-filter: blur(15px) saturate(180%); /* Increased blur for separation */
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border: 1px solid var(--color-glass-dark);
+    
+    /* Updated Shadow and Radius */
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-depth-glass);
+}
+
+#search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+/* --- Input Field Styling --- */
+#data.form-control {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border-radius: var(--border-radius-sm);
+    /* Make input background very translucent white */
+    background-color: rgba(255, 255, 255, 0.2); 
+    border: 1px solid var(--color-glass-dark);
+    box-shadow: none; 
+    font-size: 16px;
+    color: var(--color-text-dark); 
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#data.form-control:focus {
+    border-color: var(--color-hot-pink); /* Pink glow on focus */
+    box-shadow: 0 0 0 4px rgba(255, 105, 180, 0.6); 
+    outline: none;
+}
+
+/* --- Button Styling (Addme) --- */
+.btn-primary {
+    /* Hot Pink to Purple Gradient */
+    background: linear-gradient(90deg, var(--color-hot-pink) 0%, var(--color-purple-accent) 100%);
+    border: none;
+    color: var(--color-text-dark); 
+    padding: 12px 20px;
+    border-radius: var(--border-radius-sm);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4); 
+    transition: all 0.3s ease; 
+}
+
+.btn-primary:hover {
+    background-position: right center; 
+    opacity: 0.9;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+    transform: translateY(-2px);
+}
+
+/* --- List Styling --- */
+.list-group {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
+}
+
+
+/* --- List Item (Card) Styling --- */
+.list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    
+    /* Glass Effect (Lighter than container) */
+    background-color: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--color-glass-dark); 
+    
+    /* Updated Shadow and Radius */
+    border-radius: var(--border-radius-sm); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.list-group-item:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); 
+    transform: translateY(-3px); 
+}
+
+.list-group-item p {
+    margin: 0;
+    flex-grow: 1;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-dark); 
+}
+
+/* --- Delete Button Styling --- */
+.btn-danger {
+    /* Navy/Dark Accent for Delete */
+    background-color: var(--color-navy);
+    border: none;
+    color: var(--color-hot-pink); /* Pink 'X' on navy */
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%; 
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(21, 27, 84, 0.4); 
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.btn-danger:hover {
+    background-color: var(--color-purple-accent); /* Hover effect to purple */
+    box-shadow: 0 6px 15px rgba(138, 43, 226, 0.5);
+    transform: translateY(-1px);
+}
+
+
+
